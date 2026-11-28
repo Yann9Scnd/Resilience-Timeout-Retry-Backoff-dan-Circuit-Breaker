@@ -1,0 +1,15 @@
+:root {
+  --primary: #5421a8;
+  --secondary: #8b4de8;
+  --bg: #17102d;
+  --bg2: #241448;
+  --lavender: #d9cbff;
+  --white: #f5eeff;
+  --pink: #ff83d0;
+  --cyan: #55e8f5;
+  --yellow: #ffe66d;
+  --muted: #b9a8e6;
+  --font-px: 'Press Start 2P', monospace;
+  --font-px2: 'Silkscreen', 'Press Start 2P', monospace;
+  --font-body: 'Inter', system-ui, sans-serif;
+}

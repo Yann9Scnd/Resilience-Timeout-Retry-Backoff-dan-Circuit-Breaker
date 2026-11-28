@@ -1,0 +1,5 @@
+.sh-hl{filter:drop-shadow(0 0 6px var(--yellow))}
+.pulse{animation:pulse 1.2s steps(2) infinite}
+@keyframes pulse{50%{opacity:.4}}
+.dim{opacity:.35;transition:opacity .3s}
+.dia .hi{stroke:var(--yellow)!important}

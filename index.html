@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PixelVerse - Sistem Terdistribusi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%235421A8'/%3E%3Crect x='2' y='2' width='4' height='4' fill='%23FFE66D'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="loader" role="status" aria-live="polite">
+    <div class="ld-title">PIXELVERSE</div>
+    <div class="ld-bar"><i></i></div>
+    <div class="ld-sub">LOADING...</div>
+  </div>
+
+  <div id="bg" aria-hidden="true">
+    <div id="sky"></div>
+    <canvas id="amb"></canvas>
+    <div id="bgz"><div id="clouds"></div><div id="city"></div></div>
+  </div>
+
+  <div id="progress" role="progressbar" aria-label="Progres presentasi" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+
+  <main id="viewport">
+    <div id="wrap"><div id="stage"><div id="camera"></div></div></div>
+  </main>
+
+  <nav id="bar" aria-label="Kontrol presentasi">
+    <button data-act="prev" aria-label="Slide sebelumnya" title="Sebelumnya (←)">&lt;</button>
+    <span id="counter" aria-live="polite">01/20</span>
+    <button data-act="next" aria-label="Slide berikutnya" title="Berikutnya (→ / Spasi)">&gt;</button>
+    <i class="sep"></i>
+    <button data-act="overview" title="Overview (O)">GRID</button>
+    <button data-act="auto" aria-pressed="false" title="Autoplay (A)">AUTO</button>
+    <button data-act="notes" aria-pressed="false" title="Presenter mode (P)">NOTE</button>
+    <i class="sep"></i>
+    <button data-act="zoomout" aria-label="Perkecil" title="Zoom out (-)">-</button>
+    <button data-act="fit" title="Fit to screen (0)">FIT</button>
+    <button data-act="zoomin" aria-label="Perbesar" title="Zoom in (+)">+</button>
+    <i class="sep"></i>
+    <button data-act="fx" aria-pressed="true" title="Animasi (M)">FX</button>
+    <button data-act="full" title="Layar penuh (F)">FULL</button>
+    <button data-act="exit" title="Keluar (kembali ke awal)">EXIT</button>
+  </nav>
+
+  <aside id="notes" hidden aria-label="Presenter notes">
+    <div class="nt-top"><span id="nt-num">01/20</span><span id="nt-time">00:00</span></div>
+    <h3 id="nt-title"></h3>
+    <div class="nt-prog"><i></i></div>
+    <p id="nt-text"></p>
+    <div class="nt-next">Berikutnya: <b id="nt-next"></b></div>
+  </aside>
+
+  <div id="overview" hidden role="dialog" aria-modal="true" aria-label="Overview slide">
+    <div class="ov-head"><span>OVERVIEW</span><button data-act="closeov">ESC</button></div>
+    <div class="ov-grid" id="ov-grid"></div>
+  </div>
+
+  <noscript><p style="padding:2rem;color:#fff">Presentasi membutuhkan JavaScript.</p></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
