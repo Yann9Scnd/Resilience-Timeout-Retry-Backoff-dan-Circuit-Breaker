@@ -1,5 +1,5 @@
 import gsap from 'gsap';
-import { buildSlide, stepsOf } from '../components/slides/templates.js';
+import { buildSlide, stepsOf, fitText } from '../components/slides/templates.js';
 import { transition, reveal } from '../animations/transitions.js';
 import { parallax, intro } from '../animations/camera.js';
 import { motion } from '../animations/motion.js';
@@ -19,43 +19,42 @@ export class PresentationEngine {
   get total() { return this.cur ? stepsOf(this.cur.data) : 0; }
   get data() { return this.cur?.data; }
 
-  go(i, step = 0) {
+  go(i, step = 0, force = false) {
     i = Math.max(0, Math.min(this.slides.length - 1, i));
-    if (i === this.index) return;
+    if (i === this.index && !force) return;
     if (this.tl) this.tl.progress(1);
     const data = this.slides[i];
     const { el, mount } = buildSlide(data);
     this.camera.appendChild(el);
+    el.style.display = 'block';
+    fitText(el);
     const old = this.cur;
+    old?.dia?.leave?.();
     const dia = mount();
     this.cur = { data, el, dia };
     this.index = i;
     this.step = Math.min(step, stepsOf(data));
     this.applyStep();
     dia?.enter?.();
-    const first = !old;
     const cleanup = () => { old?.el.remove(); el.style.zIndex = ''; this.tl = null; };
-    if (old) old.dia?.leave?.();
-    if (first || motion.reduced) {
-      el.style.display = 'block';
+    if (!old || motion.reduced) {
       cleanup();
-      if (first && !motion.reduced) { const tl = gsap.timeline(); reveal(tl, el, 0.2); intro(); }
+      if (!motion.reduced) { const tl = gsap.timeline(); reveal(tl, el, 0.2); if (!old || data.layout === 'hero') intro(); }
     } else {
       this.tl = transition(old.el, el, { scale: this.scale, camera: this.camera, done: cleanup });
     }
-    parallax(i, this.slides.length);
+    parallax(i, this.slides.length, data.layout === 'hero');
     history.replaceState(null, '', `#${i + 1}`);
     this.onChange();
   }
 
+  replay() { this.go(this.index, 0, true); }
+
   applyStep() {
     const { el, dia } = this.cur;
     const n = this.step;
-    el.querySelectorAll('[data-s]').forEach((e) => {
-      const s = +e.dataset.s;
-      e.classList.toggle('on', s <= n || (e.tagName === 'TR' && !this.total));
-      e.classList.toggle('cur', s === n && e.classList.contains('it'));
-    });
+    el.querySelectorAll('.col').forEach((c) => c.classList.toggle('stepping', n > 0));
+    el.querySelectorAll('[data-s]').forEach((e) => e.classList.toggle('cur', +e.dataset.s === n));
     dia?.step?.(n, this.total);
   }
 

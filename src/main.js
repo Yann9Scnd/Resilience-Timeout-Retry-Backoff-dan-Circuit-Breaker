@@ -25,7 +25,12 @@ const engine = new PresentationEngine(document.querySelector('#camera'), slides,
 initControls(engine, ambient);
 
 const start = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
-const hideLoader = () => document.querySelector('#loader').classList.add('done');
+const hideLoader = () => {
+  const l = document.querySelector('#loader');
+  if (!l || l.classList.contains('done')) return;
+  l.classList.add('done');
+  setTimeout(() => l.remove(), 600);
+};
 setTimeout(hideLoader, 3000);
 document.fonts.ready.then(() => {
   try { engine.go(start); } finally { setTimeout(hideLoader, 600); }

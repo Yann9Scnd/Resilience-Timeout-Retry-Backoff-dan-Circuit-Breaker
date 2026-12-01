@@ -32,10 +32,12 @@ body.notes #viewport{right:340px}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
 #camera{position:absolute;inset:0;transform-origin:50% 50%}
 
-#bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:50;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:6px 10px;background:rgba(23,16,45,.92);border:3px solid var(--secondary);box-shadow:4px 4px 0 #0a0618;max-width:calc(100vw - 16px);transition:opacity .3s}
-#bar button{font-family:var(--font-px2);font-size:13px;min-width:34px;padding:8px 10px;background:var(--primary);border:2px solid var(--lavender);color:var(--white)}
+#bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;z-index:50;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:6px 10px;background:rgba(23,16,45,.92);border:3px solid var(--secondary);box-shadow:4px 4px 0 #0a0618;max-width:calc(100vw - 16px);transition:opacity .3s}
+#bar button{font-family:var(--font-px2);font-size:12px;min-width:30px;padding:6px 8px;background:var(--primary);border:2px solid var(--lavender);color:var(--white)}
 #bar button:hover{background:var(--secondary)}
 #bar button[aria-pressed=true]{background:var(--yellow);color:#17102d}
+#bar .demo-btn{font-family:var(--font-px2);font-size:12px;padding:6px 10px;background:var(--yellow);color:#17102d;border:2px solid var(--lavender);text-decoration:none}
+#bar .demo-btn:hover{background:var(--pink)}
 #bar .sep{width:3px;height:22px;background:var(--secondary)}
 #counter{font-family:var(--font-px);font-size:12px;color:var(--yellow);min-width:64px;text-align:center}
 body.fs.idle #bar{opacity:0}

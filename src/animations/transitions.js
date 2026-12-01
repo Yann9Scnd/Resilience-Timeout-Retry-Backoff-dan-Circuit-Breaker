@@ -27,6 +27,6 @@ export function transition(from, to, { scale, camera, done }) {
 export function reveal(tl, el, at) {
   const h2 = el.querySelector('h2, h1');
   if (h2) tl.fromTo(h2, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: 'steps(10)', clearProps: 'clipPath' }, at);
-  const rest = el.querySelectorAll('.kick, .lead, .badge, .sub, .pbtn, .hint, .card, .cd, .ph, .tbl');
+  const rest = el.querySelectorAll('.kick, .col > *, .badge, .sub, .pbtn, .hint, .card, .cd, .viz');
   if (rest.length) tl.from(rest, { opacity: 0, y: 24, duration: 0.4, stagger: 0.07, clearProps: 'opacity,transform' }, at);
 }

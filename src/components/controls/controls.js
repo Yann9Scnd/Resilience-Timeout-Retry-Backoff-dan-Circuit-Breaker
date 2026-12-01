@@ -1,4 +1,4 @@
-import { buildSlide } from '../slides/templates.js';
+import { buildSlide, fitText } from '../slides/templates.js';
 import { motion } from '../../animations/motion.js';
 
 const $ = (s) => document.querySelector(s);
@@ -10,7 +10,11 @@ export function initControls(engine, ambient) {
   const vp = $('#viewport'), wrap = $('#wrap'), stage = $('#stage'), ov = $('#overview');
   let zoom = 1, auto = null, t0 = Date.now(), idle;
 
+  // Ruang bawah mengikuti tinggi bar kontrol supaya slide tidak tertutup.
   function layout() {
+    const bh = $('#bar').offsetHeight + 16;
+    vp.style.bottom = `${bh}px`;
+    $('#notes').style.bottom = `${bh}px`;
     const fit = Math.min((vp.clientWidth - 16) / 1920, (vp.clientHeight - 16) / 1080);
     const s = fit * zoom;
     engine.scale = s;
@@ -65,22 +69,27 @@ export function initControls(engine, ambient) {
       b.innerHTML = `<div class="ov-thumb"></div><span><b>${pad(i + 1)}</b>${d.title}</span>`;
       const { el } = buildSlide(d, { thumb: true });
       el.style.display = 'block';
-      el.querySelectorAll('[data-s]').forEach((e) => e.classList.add('on'));
       b.firstChild.appendChild(el);
       b.onclick = () => { closeOv(); engine.go(i); };
       g.appendChild(b);
-      el.style.transform = `scale(${b.firstChild.clientWidth / 1920})`;
     });
     ov.hidden = false;
+    g.querySelectorAll('.ov-thumb').forEach((t) => {
+      const el = t.firstChild;
+      fitText(el);
+      el.style.transform = `scale(${t.clientWidth / 1920})`;
+    });
     g.querySelector('.cur')?.focus();
   };
+  const pause = () => { motion.pause(!motion.paused); toggle('pause', motion.paused); };
   const fx = () => { const r = !motion.reduced; motion.set(r); toggle('fx', !r); };
   const exit = () => { closeOv(); autoplay(false); notes(false); setZoom(1); if (document.fullscreenElement) document.exitFullscreen(); engine.go(0); };
 
   const acts = {
     prev: () => engine.prev(), next: () => engine.next(), start: () => engine.next(), overview: openOv, closeov: closeOv,
     auto: () => autoplay(document.querySelector('[data-act=auto]').getAttribute('aria-pressed') !== 'true'),
-    notes: () => notes(), zoomin: () => setZoom(zoom + 0.25), zoomout: () => setZoom(zoom - 0.25), fit: () => setZoom(1), fx, full, exit,
+    notes: () => notes(), zoomin: () => setZoom(zoom + 0.25), zoomout: () => setZoom(zoom - 0.25), fit: () => setZoom(1), fx, full, exit, pause,
+    replay: () => { if (motion.paused) pause(); engine.replay(); },
   };
   document.addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (a && acts[a]) acts[a](); });
 
@@ -91,8 +100,9 @@ export function initControls(engine, ambient) {
     const k = e.key;
     if (k === 'Escape') { if (!ov.hidden) closeOv(); return; }
     if (!ov.hidden) return;
-    const map = { ArrowRight: 'next', ' ': 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', f: 'full', F: 'full', o: 'overview', O: 'overview', '+': 'zoomin', '=': 'zoomin', '-': 'zoomout', 0: 'fit', p: 'notes', P: 'notes', a: 'auto', A: 'auto', m: 'fx', M: 'fx' };
+    const map = { ArrowRight: 'next', ' ': 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', f: 'full', F: 'full', o: 'overview', O: 'overview', '+': 'zoomin', '=': 'zoomin', '-': 'zoomout', 0: 'fit', p: 'notes', P: 'notes', a: 'auto', A: 'auto', m: 'fx', M: 'fx', r: 'replay', R: 'replay', k: 'pause', K: 'pause' };
     if (map[k]) { e.preventDefault(); acts[map[k]](); }
+    else if (k === 'd' || k === 'D') location.href = './demo.html';
     else if (k === 'Home') engine.go(0);
     else if (k === 'End') engine.go(N - 1);
   });

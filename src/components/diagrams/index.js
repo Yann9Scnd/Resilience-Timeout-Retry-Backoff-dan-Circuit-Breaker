@@ -1,12 +1,10 @@
-import * as basic from './basic.js';
-import * as time from './time.js';
-import * as logic from './logical.js';
+import * as clocks from './clocks.js';
+import * as sync from './sync.js';
+import * as order from './order.js';
+import * as lamport from './lamport.js';
+import * as anomaly from './anomaly.js';
 
-const MAP = {
-  servers: basic.servers, physical: basic.physical, drift: basic.drift, offset: basic.offset, impact: basic.impact,
-  sync: time.sync, ntp: time.ntp, mono: time.mono, log: time.log, ordering: time.ordering, skew: time.skew, causal: time.causal,
-  logical: logic.logical, lamport: logic.lamport,
-};
+const MAP = { ...clocks, ...sync, ...order, ...lamport, ...anomaly };
 
 export function createDiagram(name, root) {
   return MAP[name]?.(root) ?? null;
